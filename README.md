@@ -1,54 +1,56 @@
-<<<<<<< HEAD
-# Welcome to your Expo app 👋
+# Circle (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native / Expo social-feed UI named **Circle**. The Home screen shows a mock timeline: avatars, captions, and like / comment / repost counts, plus a “What's happening?” composer bar. The data is static (hard-coded posts). There is no backend or authentication in this repo yet.
 
-## Get started
+This project started from the Expo Router template (`create-expo-app`). The Expo app name in `app.json` and `package.json` is still `my-app`.
 
-1. Install dependencies
+## Tech stack
 
-   ```bash
-   npm install
-   ```
+- Expo SDK 54 (`expo ~54.0.35`)
+- Expo Router (file-based routing, `expo-router ~6.0.24`)
+- React 19.1.0 and React Native 0.81.5
+- TypeScript
+- React Navigation bottom tabs (`@react-navigation/bottom-tabs`)
 
-2. Start the app
+## App structure
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+app/
+├── _layout.tsx          # Root stack layout
+├── modal.tsx            # Expo template modal (nothing in the feed links to it)
+└── (tabs)/
+    ├── _layout.tsx      # Tab navigator (Home and Explore)
+    ├── index.tsx        # Home — Circle feed (mock posts)
+    └── explore.tsx      # Expo template Explore screen
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Prerequisites
 
-## Learn more
+- Node.js 20.19.4 or later (minimum for Expo SDK 54)
+- [Expo Go](https://expo.dev/go) on a phone, or an iOS Simulator / Android emulator
 
-To learn more about developing your project with Expo, look at the following resources:
+## Getting started
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npm install
+npm start
+```
 
-## Join the community
+This runs `expo start`. From the terminal you can open Android, iOS, or web (`npm run android`, `npm run ios`, `npm run web`).
 
-Join our community of developers creating universal apps.
+Lint:
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
-=======
-# react-native-circle-app
->>>>>>> b85fac090d99f1466bb923d77b070f7288b0951b
+```bash
+npm run lint
+```
+
+## Notes
+
+- Likes, comments, and reposts on the Home feed are display-only. The buttons have no handlers, so the counts do not change and nothing is saved.
+- The “What's happening?” bar does not create a post.
+- Avatars are remote images from `pravatar.cc`.
+- The Explore tab and the modal screen are still the Expo Router starter screens.
+
+## Author
+
+Fiastara Seikha Arthanev
